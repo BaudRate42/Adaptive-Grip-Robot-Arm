@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Made on each computer by the calibration tools and test runs
+laptop/data/
+laptop/logs/
+
+# Host test build outputs
+host_tests/host_tests
+host_tests/host_tests.exe
+
+# STM32CubeIDE build outputs and workspace state
+Debug/
+Release/
+*.elf
+*.map
+*.list
+.metadata/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

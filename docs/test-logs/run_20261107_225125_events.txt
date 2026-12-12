@@ -1,0 +1,25 @@
+1794113485.074 -> TEL 0
+1794113485.074 E,0,1.00,0.003,0.0031,0,389,0,0,0,99999,0,0,0.00,0.00
+1794113485.074 -> TEL 20
+1794113485.074 -> STATUS
+1794113485.077 ACK TEL
+1794113485.077 ACK TEL
+1794113485.132 STATUS state=IDLE jaw_set=0 servo=ok pos=388 torque=0 servo_err=0 force=0.00 fsr_cal=default tof=none tof_mm=0 tof_age=99999 array=ok array_err=23 dropped=54993
+1794113660.866 -> STATUS
+1794113660.894 STATUS state=IDLE jaw_set=0 servo=ok pos=388 torque=0 servo_err=0 force=0.00 fsr_cal=default tof=none tof_mm=0 tof_age=99999 array=ok array_err=25 dropped=54993
+1794113675.915 -> STATUS
+1794113675.949 STATUS state=IDLE jaw_set=0 servo=ok pos=3861 torque=0 servo_err=0 force=0.00 fsr_cal=default tof=none tof_mm=0 tof_age=99999 array=ok array_err=25 dropped=54993
+1794113692.661 -> STATUS
+1794113692.684 STATUS state=IDLE jaw_set=0 servo=ok pos=3068 torque=0 servo_err=0 force=0.00 fsr_cal=default tof=none tof_mm=0 tof_age=99999 array=ok array_err=25 dropped=54993
+1794113940.574 -> RELEASE
+1794113940.614 ACK RELEASE
+1794113940.615 ERR jaw positions not set (SET open_pos / limit_pos)
+1794113972.074 -> RELEASE
+1794113972.102 ACK RELEASE
+1794113972.103 ERR jaw positions not set (SET open_pos / limit_pos)
+1794113989.035 -> SET open_pos
+1794113989.067 ERR usage: SET name value
+1794114023.556 -> TARE
+1794114023.585 ACK TARE
+1794114024.088 EVT TARED
+1794174575.436 -> end

@@ -1,0 +1,97 @@
+# Settings for the laptop programs. Values marked MEASURE come from bring-up
+# and calibration; the programs tell you when one is missing.
+#
+# Units: millimeters, newtons, seconds unless noted.
+
+ports:
+  # Find these with:  python -m gripper.tools.find_ports
+  gripper: COM8          # STM32 board, micro-USB port ("USB Serial Device")
+  arm: COM5              # servo board 1 in USB mode (arm motors 1 to 5)
+
+arm:
+  baud: 1000000
+  motor_ids:             # SO-100 motor IDs on servo board 1
+    shoulder_pan: 1
+    shoulder_lift: 2
+    elbow_flex: 3
+    wrist_flex: 4
+    wrist_roll: 5
+  joint_speed: 800       # servo speed limit, steps per second
+  joint_acceleration: 30 # servo acceleration register value
+  move_speed_mm_s: 60    # normal arm moves
+  fine_speed_mm_s: 10    # test lift and final approach
+  hover_height_mm: 120   # fingertip height when travelling between places
+  min_tip_height_mm: 3   # the fingertips never go lower than this
+  limit_margin: 20       # stay this many counts inside each motor's limits
+  model_file: data/arm_model.json        # written by teach_arm
+  teach_file: data/teach_samples.json    # written by teach_arm
+
+camera:
+  index: 0               # 0 = first camera; try 1 if the laptop has a built-in one
+  width: 1280
+  height: 720
+  calibration_file: data/camera_cal.json # written by calibrate_camera
+  # Table positions of the calibration marks (mm). Mark A is the origin.
+  # Put the marks where the arm can reach them with the gripper pointing
+  # straight down. Pointing down, the SO-100's reach is a fairly narrow band
+  # around the base, so keep the marks close together; check every mark by
+  # hand (torque off) before measuring and taping them down. A 5th mark
+  # (E) lets calibrate_camera report the mapping error.
+  marks_mm:
+    A: [0, 0]
+    B: [150, 0]
+    C: [150, 100]
+    D: [0, 100]
+  # MEASURE with a tape: where the camera lens is, in the same table frame.
+  # Used to correct for object height (tall objects look shifted).
+  camera_position_mm: null   # for example [100, -250, 600]
+  diff_threshold: 35     # brightness change that counts as "object"
+  min_area_px: 800       # ignore smaller blobs (dust, shadows)
+  workspace_margin_mm: 40  # look for objects this far outside the marks
+
+grasp:
+  descend_tof_mm: 25     # MEASURE: stop lowering when the ToF reads this (d_g)
+  lift_mm: 5             # test lift height (Section IV-D starting value)
+  place_xy_mm: [130, 80] # where to put the object down (any empty spot the arm reaches)
+  place_clearance_mm: 2  # release this far above the grasp height
+  max_reposition: 3      # tries after "MISALIGNED" before giving up
+  event_timeout_s: 20
+
+objects:
+  # Height of the point the camera sees as the object's center. Used with
+  # camera_position_mm to correct the position of tall objects.
+  ref_height_mm: 25
+
+# Sent to the STM32 with SET every time the laptop connects (see firmware cfg.c).
+gripper_settings:
+  open_pos: 2787            # MEASURE: jaw fully open (servo counts)
+  limit_pos: 1436           # MEASURE: most closed the jaw may ever go
+  torque_limit: 600
+  close_step: 8
+  f_contact: 0.3
+  f0: 1.0                # first target force (Section IV-F)
+  f_growth: 1.5          # +50% after each failed lift
+  f_max: 8.0             # MEASURE: force ceiling from testing (Section II-B)
+  max_attempts: 8
+  k_gain: 10
+  dp_max: 10
+  band_frac: 0.10
+  settle_ticks: 10
+  tof_budget_ms: 10      # 10 ms = 100 Hz (Section II-D)
+  n_base: 10
+  n_hold: 10
+  settle_ms: 200
+  d_th: 2.0              # MEASURE: set from ToF noise (Table 3)
+  tof_sign: 1
+  verify: 1              # 1 = test lift decides (pick_and_place --baseline sets 0)
+  array_enabled: 1       # set to 0 until the tactile array is installed
+  n_min: 2
+  u_max: 4.0
+  v_max: 4.0
+  c_th: 1.0
+  f_array_min: 2.0
+  array_margin: 30
+  tel_hz: 20
+
+fsr_table_file: data/fsr_table.json      # written by fsr_calibrate
+log_dir: logs

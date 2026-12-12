@@ -1,0 +1,70 @@
+1794499281.858 -> TEL 0
+1794499281.858 -> PING
+1794499281.860 ACK TEL
+1794499281.910 PONG
+1794499281.910 -> SET open_pos 2785
+1794499281.970 ACK SET open_pos=2785
+1794499281.970 -> SET limit_pos 1340
+1794499282.032 ACK SET limit_pos=1340
+1794499282.032 -> SET torque_limit 600
+1794499282.088 ACK SET torque_limit=600
+1794499282.089 -> SET close_step 8
+1794499282.142 ACK SET close_step=8
+1794499282.142 -> SET f_contact 0.3
+1794499282.199 ACK SET f_contact=0.3
+1794499282.199 -> SET f0 1.0
+1794499282.254 ACK SET f0=1.0
+1794499282.255 -> SET f_growth 1.5
+1794499282.308 ACK SET f_growth=1.5
+1794499282.308 -> SET f_max 8.0
+1794499282.363 ACK SET f_max=8.0
+1794499282.364 -> SET max_attempts 8
+1794499282.418 ACK SET max_attempts=8
+1794499282.420 -> SET k_gain 10
+1794499282.477 ACK SET k_gain=10
+1794499282.477 -> SET dp_max 10
+1794499282.530 ACK SET dp_max=10
+1794499282.530 -> SET band_frac 0.1
+1794499282.586 ACK SET band_frac=0.1
+1794499282.586 -> SET settle_ticks 10
+1794499282.647 ACK SET settle_ticks=10
+1794499282.647 -> SET tof_budget_ms 10
+1794499282.704 ACK SET tof_budget_ms=10
+1794499282.704 -> SET n_base 10
+1794499282.754 ACK SET n_base=10
+1794499282.757 -> SET n_hold 10
+1794499282.807 ACK SET n_hold=10
+1794499282.807 -> SET settle_ms 200
+1794499282.866 ACK SET settle_ms=200
+1794499282.866 -> SET d_th 2.0
+1794499282.919 ACK SET d_th=2.0
+1794499282.920 -> SET tof_sign 1
+1794499282.974 ACK SET tof_sign=1
+1794499282.975 -> SET verify 1
+1794499283.030 ACK SET verify=1
+1794499283.031 -> SET array_enabled 1
+1794499283.087 ACK SET array_enabled=1
+1794499283.088 -> SET n_min 2
+1794499283.141 ACK SET n_min=2
+1794499283.142 -> SET u_max 4.0
+1794499283.202 ACK SET u_max=4.0
+1794499283.203 -> SET v_max 4.0
+1794499283.254 ACK SET v_max=4.0
+1794499283.255 -> SET c_th 1.0
+1794499283.310 ACK SET c_th=1.0
+1794499283.310 -> SET f_array_min 2.0
+1794499283.363 ACK SET f_array_min=2.0
+1794499283.364 -> SET array_margin 30
+1794499283.421 ACK SET array_margin=30
+1794499283.422 -> TEL 20
+1794499283.472 ACK TEL
+1794499283.473 -> STATUS
+1794499283.522 STATUS state=IDLE jaw_set=1 servo=ok pos=2451 torque=0 servo_err=0 force=0.00 fsr_cal=default tof=ok tof_mm=3 tof_age=90956 array=ok array_err=2 dropped=2774
+1794499412.343 -> STATUD
+1794499412.361 ERR unknown command STATUD
+1794499414.186 -> STATUS
+1794499414.205 STATUS state=IDLE jaw_set=1 servo=ok pos=2451 torque=0 servo_err=0 force=0.00 fsr_cal=default tof=ok tof_mm=3 tof_age=221680 array=ok array_err=3 dropped=2774
+1794499423.334 -> STATUS
+1794499423.375 STATUS state=IDLE jaw_set=1 servo=ok pos=2451 torque=0 servo_err=0 force=0.00 fsr_cal=default tof=ok tof_mm=3 tof_age=230828 array=ok array_err=3 dropped=2774
+1794499581.832 -> STATUS
+1794499581.839 STATUS state=IDLE jaw_set=1 servo=ok pos=2451 torque=0 servo_err=0 force=0.00 fsr_cal=default tof=ok tof_mm=3 tof_age=389339 array=ok array_err=3 dropped=2774
